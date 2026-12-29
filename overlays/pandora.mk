@@ -1,0 +1,1 @@
+PRODUCT_PACKAGES += ApertureOverlayPandora ArkAssistantOverlayPandora FrameworksResPandora SettingsOverlayPandora SystemUIResPandora TrebleAppResPandora UwbResPandora

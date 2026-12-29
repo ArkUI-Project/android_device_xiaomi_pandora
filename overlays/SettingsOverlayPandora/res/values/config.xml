@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer name="config_udfpsEnrollProgressBar">80</integer>
+
+    <!-- The face HAL opens the only front camera itself. -->
+    <bool name="config_face_enroll_hal_preview">true</bool>
+    <!-- 2D face recognition from the front camera -->
+    <bool name="config_face_intro_show_less_secure">true</bool>
+</resources>

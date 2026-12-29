@@ -1,0 +1,2 @@
+# Fragments, services and activities are named in resources and in the manifest.
+-keep class org.lineageos.pandora.rear.** { *; }

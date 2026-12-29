@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 ArkUI-Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- miface reports where the face is in the picture: "too high" means near the upper edge, so the phone has to go up.
+     Android's texts are for the opposite meaning. The two texts are exchanged here for every language. -->
+<resources>
+    <string name="face_acquired_too_high">"ফ’নটো তললৈ নিয়ক"</string>
+    <string name="face_acquired_too_low">"ফ’নটো ওপৰলৈ নিয়ক"</string>
+</resources>

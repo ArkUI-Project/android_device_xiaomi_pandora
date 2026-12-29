@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="app_name">妙享背屏</string>
+    <string name="settings_summary">表盘、卡片、通知</string>
+    <string name="pin_to_rear">贴背屏</string>
+    <string name="steps">步</string>
+    <string name="steps_count">%1$d 步</string>
+    <string name="distance_km">%1$.1f 公里</string>
+    <string name="pick_picture_hint">请在设置里选择图片</string>
+    <string name="signature_default">你好</string>
+    <string name="edit_style">样式</string>
+    <string name="edit_color">配色</string>
+    <string name="edit_use">使用</string>
+    <string name="face_name">%1$s\n%2$d / %3$d</string>
+    <string name="android_system">Android 系统</string>
+    <string name="new_message">你有一条新消息</string>
+    <string name="call_incoming">来电</string>
+    <string name="call_ongoing">通话中</string>
+    <string name="call_unknown">未知号码</string>
+    <string name="call_answer">接听</string>
+    <string name="call_end">挂断</string>
+    <string name="call_mute">静音</string>
+    <string name="call_speaker">免提</string>
+    <string name="music_play">播放或暂停</string>
+    <string name="music_next">下一首</string>
+    <string name="music_previous">上一首</string>
+    <string name="card_notifications">通知</string>
+    <string name="no_notifications">没有通知</string>
+    <string name="dismiss">清除</string>
+    <string name="card_timer">计时</string>
+    <string name="minutes">%1$d 分钟</string>
+    <string name="stopwatch">秒表</string>
+    <string name="focus">专注 25</string>
+    <string name="pause">暂停</string>
+    <string name="resume">继续</string>
+    <string name="stop">停止</string>
+    <string name="card_pins">便利贴</string>
+    <string name="pins_hint">在正屏选中文字或分享图片，选择“贴背屏”</string>
+    <string name="unlock_first">请先解锁正屏</string>
+    <string name="pin_delete">删除便利贴</string>
+    <string name="pin_done">已贴背屏</string>
+    <string name="pin_failed">这项内容无法贴到背屏</string>
+    <string name="card_quick">快捷功能</string>
+    <string name="rear_brightness">背屏亮度</string>
+    <string name="quick_torch">手电筒</string>
+    <string name="quick_camera">相机</string>
+    <string name="quick_dnd">勿扰</string>
+    <string name="quick_silent">振动</string>
+    <string name="quick_stealth">隐身模式</string>
+    <string name="quick_always">常亮</string>
+    <string name="quick_off">息屏</string>
+    <string name="next_event">下一个日程</string>
+    <string name="nothing_soon">近期没有日程</string>
+    <string name="next_alarm">下一个闹钟</string>
+    <string name="not_set">未设置</string>
+    <string name="steps_today">今日步数</string>
+    <string name="card_battery">电池</string>
+    <string name="battery_in">充电 %1$.1f W，%2$.1f °C</string>
+    <string name="battery_out">耗电 %1$.1f W，%2$.1f °C</string>
+    <string name="battery_full_in">%1$s 后充满</string>
+    <string name="card_widgets">小部件</string>
+    <string name="widget_gone">这个小部件已不存在</string>
+    <string name="card_apps">应用</string>
+    <string name="card_games">小游戏</string>
+    <string name="game_snake">贪吃蛇</string>
+    <string name="game_runner">猫咪跑酷</string>
+    <string name="game_bricks">打砖块</string>
+    <string name="game_best">最高 %1$d</string>
+    <string name="game_over">游戏结束</string>
+    <string name="game_again">得分 %1$d，点按再来一局</string>
+    <string name="shoot">拍照</string>
+    <string name="delay_off">不延时</string>
+    <string name="delay_seconds">%1$d 秒</string>
+    <string name="add_face">添加表盘</string>
+    <string name="style">样式</string>
+    <string name="signature_hint">写下你的签名</string>
+    <string name="pick_pictures">选择图片或动图</string>
+    <string name="pick_video">选择视频</string>
+    <string name="effect">动态效果</string>
+    <string name="colors">配色</string>
+    <string name="color_background">背景</string>
+    <string name="color_accent">强调</string>
+    <string name="color_text">文字</string>
+    <string name="hue">色相</string>
+    <string name="saturation">饱和度</string>
+    <string name="brightness">明度</string>
+    <string name="font">字体</string>
+    <string name="weight">字重</string>
+    <string name="clock_size">时钟大小</string>
+    <string name="clock_position">时钟位置</string>
+    <string name="slider">%1$s：%2$d</string>
+    <string name="show">显示内容</string>
+    <string name="duplicate">复制</string>
+    <string name="delete">删除</string>
+    <string name="rear_on">开启背屏</string>
+    <string name="while_sleeping">正屏息屏时</string>
+    <string name="set_notifications">背屏通知</string>
+    <string name="set_notifications_more">锁屏时有新通知，背屏会亮起提醒</string>
+    <string name="set_details">显示通知详情</string>
+    <string name="set_details_more">内容会直接显示在背屏，请注意隐私</string>
+    <string name="set_auto">动态通知</string>
+    <string name="set_auto_more">来电、音乐、打车、外卖、计时会自动显示</string>
+    <string name="set_stealth_more">不显示通知，也不常亮</string>
+    <string name="set_double_tap">双击亮屏和息屏</string>
+    <string name="set_camera">右滑打开相机</string>
+    <string name="set_upside_down">画面旋转 180°</string>
+    <string name="step_goal">每日步数目标</string>
+    <string name="blocked_apps">不在背屏通知的应用</string>
+    <string name="cards">卡片</string>
+    <string name="cards_on">已开启 %1$d 项</string>
+    <string name="cards_shown">在背屏显示</string>
+    <string name="apps_and_widgets">应用与小部件</string>
+    <string name="content">内容</string>
+    <string name="faces">表盘与样式</string>
+    <string name="display">显示</string>
+    <string name="gestures">手势</string>
+    <string name="card_steps">步数</string>
+    <string name="none">无</string>
+    <string name="apps_count">%1$d 个应用</string>
+    <string name="rear_apps">可在背屏打开的应用</string>
+    <string name="add_widget">添加小部件</string>
+    <string name="remove_widgets">全部移除</string>
+    <string name="guide">操作方法</string>
+    <string-array name="face_names">
+        <item>经典</item>
+        <item>大数字</item>
+        <item>渐层</item>
+        <item>指针表盘</item>
+        <item>运动步数</item>
+        <item>锦鲤</item>
+        <item>萌宠</item>
+        <item>图片与视频</item>
+        <item>个性签名</item>
+        <item>日历</item>
+    </string-array>
+    <string-array name="styles_analog">
+        <item>运动</item>
+        <item>简约</item>
+        <item>数字</item>
+    </string-array>
+    <string-array name="styles_pet">
+        <item>小橘</item>
+        <item>团子</item>
+        <item>小黑</item>
+    </string-array>
+    <string-array name="styles_signature">
+        <item>普通</item>
+        <item>霓虹</item>
+        <item>滚动</item>
+        <item>渐变</item>
+    </string-array>
+    <string-array name="effects">
+        <item>无</item>
+        <item>流沙</item>
+        <item>水波</item>
+        <item>缓慢缩放</item>
+    </string-array>
+    <string-array name="fonts">
+        <item>默认</item>
+        <item>Google Sans Flex</item>
+        <item>Source Sans</item>
+        <item>衬线</item>
+        <item>等宽</item>
+        <item>花体</item>
+        <item>手写</item>
+        <item>小型大写</item>
+        <item>打字机</item>
+    </string-array>
+    <string-array name="show_items">
+        <item>时钟</item>
+        <item>日期</item>
+        <item>农历</item>
+        <item>电量</item>
+        <item>步数</item>
+        <item>闹钟</item>
+        <item>日程</item>
+        <item>秒</item>
+    </string-array>
+    <string-array name="sleep_modes">
+        <item>关闭</item>
+        <item>有通知时亮起</item>
+        <item>常亮</item>
+    </string-array>
+    <string-array name="card_names">
+        <item>音乐</item>
+        <item>通知</item>
+        <item>计时与专注</item>
+        <item>便利贴</item>
+        <item>快捷功能</item>
+        <item>日程与步数</item>
+        <item>电池</item>
+        <item>小部件</item>
+        <item>应用</item>
+        <item>小游戏</item>
+    </string-array>
+    <string-array name="guide_lines">
+        <item>长按背屏：更换表盘。左右滑动切换，点“使用”确认。</item>
+        <item>从顶部边缘下拉：打开卡片。上下滑动切换，从底部边缘上滑收起。</item>
+        <item>向右滑：打开相机。向左滑：打开应用。</item>
+        <item>在应用里，从右侧边缘向内滑：返回；滑到位后停住：关闭应用。</item>
+        <item>双击：点亮或熄灭背屏。</item>
+        <item>在正屏分享文字或图片，选择“贴背屏”：变成便利贴。</item>
+    </string-array>
+</resources>

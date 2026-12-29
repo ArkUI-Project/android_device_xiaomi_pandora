@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="title_activity_top_level">裝置相容設定</string>
+    <string name="desc_activity_top_level">針對本機硬體的相容選項</string>
+</resources>

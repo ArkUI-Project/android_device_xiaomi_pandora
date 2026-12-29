@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<exceptions>
+    <exception package="org.lineageos.pandora.rear">
+        <!-- Rear camera, day card, step count, call card -->
+        <permission name="android.permission.CAMERA" fixed="false" />
+        <permission name="android.permission.READ_CALENDAR" fixed="false" />
+        <permission name="android.permission.ACTIVITY_RECOGNITION" fixed="false" />
+        <permission name="android.permission.READ_PHONE_STATE" fixed="false" />
+        <permission name="android.permission.ANSWER_PHONE_CALLS" fixed="false" />
+    </exception>
+</exceptions>

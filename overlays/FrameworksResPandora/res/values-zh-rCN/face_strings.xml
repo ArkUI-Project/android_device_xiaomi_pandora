@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 ArkUI-Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- miface reports where the face is in the picture: "too high" means near the upper edge, so the phone has to go up.
+     Android's texts are for the opposite meaning. The two texts are exchanged here for every language. -->
+<resources>
+    <string name="face_acquired_too_high">"请将手机拿低一点"</string>
+    <string name="face_acquired_too_low">"请将手机举高一点"</string>
+    <!-- Index: status of the face algorithm. 15-18 position of the head, 21-22 eyes. -->
+    <string-array name="face_acquired_vendor">
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item>请正对手机，不要歪头、仰头或低头</item>
+        <item>请正对手机，不要歪头、仰头或低头</item>
+        <item>请正对手机，不要歪头、仰头或低头</item>
+        <item>请正对手机，不要歪头、仰头或低头</item>
+        <item></item>
+        <item></item>
+        <item>请露出双眼并保持睁开</item>
+        <item>请露出双眼并保持睁开</item>
+    </string-array>
+</resources>

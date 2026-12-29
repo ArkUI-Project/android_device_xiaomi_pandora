@@ -1,0 +1,3 @@
+# The eSIM manager is signed with the platform key and talks to the card through OMAPI.
+allow platform_app secure_element_service:service_manager find;
+binder_call(platform_app, secure_element)

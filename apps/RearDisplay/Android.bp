@@ -1,0 +1,38 @@
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+android_app {
+    name: "PandoraRearDisplay",
+    srcs: ["src/**/*.java"],
+    resource_dirs: ["res"],
+    platform_apis: true,
+    certificate: "platform",
+    system_ext_specific: true,
+    static_libs: [
+        "SettingsLibCollapsingToolbarBaseActivity",
+        "SettingsLibLayoutPreference",
+        "SettingsLibMainSwitchPreference",
+        "SettingsLibSettingsTheme",
+        "SettingsLibSliderPreference",
+        "androidx.core_core",
+        "androidx.fragment_fragment",
+        "androidx.preference_preference",
+    ],
+    optimize: {
+        // Only leaves out what the libraries bring and nobody uses.
+        enabled: true,
+        shrink: true,
+        optimize: false,
+        obfuscate: false,
+        proguard_flags_files: ["proguard.flags"],
+    },
+    required: ["default-permissions-pandora-rear.xml"],
+}
+
+prebuilt_etc {
+    name: "default-permissions-pandora-rear.xml",
+    src: "default-permissions-pandora-rear.xml",
+    sub_dir: "default-permissions",
+    system_ext_specific: true,
+}

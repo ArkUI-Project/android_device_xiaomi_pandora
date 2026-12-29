@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="app_name">Rear display</string>
+    <string name="settings_summary">Faces, cards, notifications</string>
+    <string name="pin_to_rear">Pin to rear display</string>
+    <string name="steps">steps</string>
+    <string name="steps_count">%1$d steps</string>
+    <string name="distance_km">%1$.1f km</string>
+    <string name="pick_picture_hint">Choose pictures in Settings</string>
+    <string name="signature_default">Hello</string>
+    <string name="edit_style">Style</string>
+    <string name="edit_color">Colour</string>
+    <string name="edit_use">Use</string>
+    <string name="face_name">%1$s\n%2$d / %3$d</string>
+    <string name="android_system">Android System</string>
+    <string name="new_message">You have a new message</string>
+    <string name="call_incoming">Incoming call</string>
+    <string name="call_ongoing">In a call</string>
+    <string name="call_unknown">Unknown number</string>
+    <string name="call_answer">Answer</string>
+    <string name="call_end">Hang up</string>
+    <string name="call_mute">Mute</string>
+    <string name="call_speaker">Speaker</string>
+    <string name="music_play">Play or pause</string>
+    <string name="music_next">Next</string>
+    <string name="music_previous">Previous</string>
+    <string name="card_notifications">Notifications</string>
+    <string name="no_notifications">No notifications</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="card_timer">Timer</string>
+    <string name="minutes">%1$d min</string>
+    <string name="stopwatch">Stopwatch</string>
+    <string name="focus">Focus 25</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="stop">Stop</string>
+    <string name="card_pins">Notes</string>
+    <string name="pins_hint">Select text or share a picture, then choose “Pin to rear display”</string>
+    <string name="unlock_first">Unlock the phone first</string>
+    <string name="pin_delete">Delete note</string>
+    <string name="pin_done">Pinned to the rear display</string>
+    <string name="pin_failed">This cannot be pinned</string>
+    <string name="card_quick">Quick controls</string>
+    <string name="rear_brightness">Rear brightness</string>
+    <string name="quick_torch">Torch</string>
+    <string name="quick_camera">Camera</string>
+    <string name="quick_dnd">Do not disturb</string>
+    <string name="quick_silent">Vibrate</string>
+    <string name="quick_stealth">Stealth</string>
+    <string name="quick_always">Always on</string>
+    <string name="quick_off">Off</string>
+    <string name="next_event">Next event</string>
+    <string name="nothing_soon">Nothing soon</string>
+    <string name="next_alarm">Next alarm</string>
+    <string name="not_set">Not set</string>
+    <string name="steps_today">Today</string>
+    <string name="card_battery">Battery</string>
+    <string name="battery_in">Charging at %1$.1f W, %2$.1f °C</string>
+    <string name="battery_out">Using %1$.1f W, %2$.1f °C</string>
+    <string name="battery_full_in">Full in %1$s</string>
+    <string name="card_widgets">Widgets</string>
+    <string name="widget_gone">This widget is gone</string>
+    <string name="card_apps">Apps</string>
+    <string name="card_games">Games</string>
+    <string name="game_snake">Snake</string>
+    <string name="game_runner">Cat run</string>
+    <string name="game_bricks">Bricks</string>
+    <string name="game_best">Best %1$d</string>
+    <string name="game_over">Game over</string>
+    <string name="game_again">%1$d points, tap to play again</string>
+    <string name="shoot">Take a picture</string>
+    <string name="delay_off">No delay</string>
+    <string name="delay_seconds">%1$d s</string>
+    <string name="add_face">Add face</string>
+    <string name="style">Style</string>
+    <string name="signature_hint">Your words</string>
+    <string name="pick_pictures">Pictures or GIFs</string>
+    <string name="pick_video">Video</string>
+    <string name="effect">Effect</string>
+    <string name="colors">Colours</string>
+    <string name="color_background">Background</string>
+    <string name="color_accent">Accent</string>
+    <string name="color_text">Text</string>
+    <string name="hue">Hue</string>
+    <string name="saturation">Saturation</string>
+    <string name="brightness">Brightness</string>
+    <string name="font">Font</string>
+    <string name="weight">Weight</string>
+    <string name="clock_size">Clock size</string>
+    <string name="clock_position">Clock position</string>
+    <string name="slider">%1$s: %2$d</string>
+    <string name="show">Show</string>
+    <string name="duplicate">Duplicate</string>
+    <string name="delete">Delete</string>
+    <string name="rear_on">Use the rear display</string>
+    <string name="while_sleeping">While the phone sleeps</string>
+    <string name="set_notifications">Notifications while locked</string>
+    <string name="set_notifications_more">A new message lights the rear display</string>
+    <string name="set_details">Show details</string>
+    <string name="set_details_more">Anyone behind the phone can read them</string>
+    <string name="set_auto">Live cards</string>
+    <string name="set_auto_more">Calls, music, rides, deliveries and timers come up by themselves</string>
+    <string name="set_stealth_more">No notifications and no always-on display</string>
+    <string name="set_double_tap">Double tap to switch on and off</string>
+    <string name="set_camera">Swipe right for the camera</string>
+    <string name="set_upside_down">Turn the picture by 180°</string>
+    <string name="step_goal">Daily steps</string>
+    <string name="blocked_apps">Apps without rear notifications</string>
+    <string name="cards">Cards</string>
+    <string name="cards_on">%1$d on</string>
+    <string name="cards_shown">Shown on the rear display</string>
+    <string name="apps_and_widgets">Apps and widgets</string>
+    <string name="content">Content</string>
+    <string name="faces">Faces</string>
+    <string name="display">Display</string>
+    <string name="gestures">Gestures</string>
+    <string name="card_steps">Steps</string>
+    <string name="none">None</string>
+    <string name="apps_count">%1$d apps</string>
+    <string name="rear_apps">Apps on the rear display</string>
+    <string name="add_widget">Add widget</string>
+    <string name="remove_widgets">Remove all</string>
+    <string name="guide">How to use it</string>
+    <string-array name="face_names">
+        <item>Classic</item>
+        <item>Large digits</item>
+        <item>Glow</item>
+        <item>Watch</item>
+        <item>Steps</item>
+        <item>Koi</item>
+        <item>Pet</item>
+        <item>Pictures and video</item>
+        <item>Signature</item>
+        <item>Calendar</item>
+    </string-array>
+    <string-array name="styles_analog">
+        <item>Sport</item>
+        <item>Plain</item>
+        <item>Numerals</item>
+    </string-array>
+    <string-array name="styles_pet">
+        <item>Cat</item>
+        <item>Dumpling</item>
+        <item>Puppy</item>
+    </string-array>
+    <string-array name="styles_signature">
+        <item>Plain</item>
+        <item>Neon</item>
+        <item>Running text</item>
+        <item>Gradient</item>
+    </string-array>
+    <string-array name="effects">
+        <item>None</item>
+        <item>Flowing sand</item>
+        <item>Ripples</item>
+        <item>Slow zoom</item>
+    </string-array>
+    <string-array name="fonts">
+        <item>Default</item>
+        <item>Google Sans Flex</item>
+        <item>Source Sans</item>
+        <item>Serif</item>
+        <item>Monospace</item>
+        <item>Cursive</item>
+        <item>Casual</item>
+        <item>Small caps</item>
+        <item>Typewriter</item>
+    </string-array>
+    <string-array name="show_items">
+        <item>Clock</item>
+        <item>Date</item>
+        <item>Lunar date</item>
+        <item>Battery</item>
+        <item>Steps</item>
+        <item>Alarm</item>
+        <item>Event</item>
+        <item>Seconds</item>
+    </string-array>
+    <string-array name="sleep_modes">
+        <item>Off</item>
+        <item>Light up for events</item>
+        <item>Always on</item>
+    </string-array>
+    <string-array name="card_names">
+        <item>Music</item>
+        <item>Notifications</item>
+        <item>Timer</item>
+        <item>Notes</item>
+        <item>Quick controls</item>
+        <item>Day</item>
+        <item>Battery</item>
+        <item>Widgets</item>
+        <item>Apps</item>
+        <item>Games</item>
+    </string-array>
+    <string-array name="guide_lines">
+        <item>Hold the rear display: change the face. Swipe left or right, then tap Use.</item>
+        <item>Pull down from the top edge: cards. Swipe up or down to move between them, up from the bottom edge to leave.</item>
+        <item>Swipe right: camera. Swipe left: apps.</item>
+        <item>In an app, swipe inwards from the right edge: back. Hold at the end of the swipe: close it.</item>
+        <item>Tap twice: switch the rear display on or off.</item>
+        <item>Share text or a picture and choose “Pin to rear display”: it becomes a note.</item>
+    </string-array>
+</resources>

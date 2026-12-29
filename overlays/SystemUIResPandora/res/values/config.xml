@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="config_vibrateOnIconAnimation">true</bool>
+    <!-- The composer says that it has hardware for the corners, but it is switched off
+         (vendor.display.enable_rounded_corner=0): the GPU would draw every frame again. -->
+    <bool name="config_useHwcScreenDecorations">false</bool>
+    <!-- Always-on display: both panels have the low power state -->
+    <bool name="doze_display_state_supported">true</bool>
+</resources>

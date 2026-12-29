@@ -1,0 +1,5 @@
+# The Qualcomm data priority daemon writes a log on every build that is not a "user" build, but the policy of the vendor
+# has no rule for its folder: it ends at once and is started again every five seconds, for as long as the phone is on.
+# On a "user" build it runs as in the original system and this rule does nothing.
+on property:init.svc.vendor.qmipriod=restarting && property:ro.build.type=userdebug
+    stop vendor.qmipriod
