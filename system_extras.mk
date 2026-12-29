@@ -77,3 +77,12 @@ PRODUCT_SYSTEM_EXT_PROPERTIES += \
 # Round corners with a continuous curvature, for windows as well as inside of apps
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
     debug.arkui.continuous_corners=true
+
+# Two displays with clocks of their own. Without the first property every frame of the front display is presented
+# together with one of the rear display, and waits for it whenever the two are out of step: up to every second frame
+# was lost, for as long as the displays stayed on. With the other two, the front display always sets the pace while it
+# is on, and not the one that happens to be faster at the moment or was on first.
+PRODUCT_SYSTEM_EXT_PROPERTIES += \
+    debug.sf.follower_display_backpressure=true \
+    debug.sf.pacesetter_selection=false \
+    debug.sf.primary_display_leads=true

@@ -36,6 +36,7 @@ public class RearApplication extends Application {
             prefs.edit().putInt(CRASHES, before + 1).putLong(LAST_CRASH, now).commit();
             system.uncaughtException(thread, error);
         });
+        new GpuFloor(this).start();
         mController = new RearController(this);
         if (prefs.getInt(CRASHES, 0) >= LIMIT
                 && isRecent(prefs, SystemClock.elapsedRealtime(), PAUSE_MS)) {

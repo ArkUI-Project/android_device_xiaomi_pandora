@@ -35,6 +35,7 @@ ArkUI / LineageOS 23.2（Android 16）的设备适配，只包含系统侧：`sy
 - `android_frameworks_av`：高通音频参数转换
 - `android_frameworks_base`、`android_packages_apps_Settings`：指纹、人脸、背屏和连续圆角
 - `packages/apps/OpenEUICC`：eSIM 管理
+- `android_frameworks_native`：两块屏幕同时亮起时主屏不等待背屏（[#2](https://github.com/ArkUI-Project/android_frameworks_native/pull/2)）
 
 ## 注意
 
