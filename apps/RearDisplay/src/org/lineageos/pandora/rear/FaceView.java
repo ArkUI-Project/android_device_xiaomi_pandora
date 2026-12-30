@@ -87,9 +87,6 @@ class FaceView extends FrameLayout implements RearState.Listener {
     }
 
     private void updateVideo() {
-        if (mVideo != null) {
-            mVideo.setVisibility(mDozing ? INVISIBLE : VISIBLE);
-        }
         if (mPlayer != null) {
             if (mRunning && !mDozing) {
                 mPlayer.start();
@@ -187,10 +184,12 @@ class FaceView extends FrameLayout implements RearState.Listener {
             canvas.scale(getWidth() / (float) Face.W, getHeight() / (float) Face.H);
             canvas.clipRect(0, 0, Face.W, Face.H);
             final Date now = new Date();
+            final float t = (SystemClock.uptimeMillis() - mStart) / 1000f;
+            mFace.dozing = mDozing;
             if (mDozing) {
-                mFace.drawDozing(canvas, now);
+                mFace.drawDozing(canvas, now, t);
             } else {
-                mFace.draw(canvas, now, (SystemClock.uptimeMillis() - mStart) / 1000f);
+                mFace.draw(canvas, now, t);
             }
             if (mPreview) {
                 mLens.setColor(Color.BLACK);

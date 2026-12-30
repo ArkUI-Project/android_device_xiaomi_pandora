@@ -148,13 +148,28 @@ public final class SettingsPages {
             sleeping.setDialogTitle(R.string.while_sleeping);
             sleeping.setEntries(R.array.sleep_modes);
             sleeping.setEntryValues(new String[] {"0", "1", "2"});
-            sleeping.setValue(String.valueOf(prefs().getInt(Prefs.SLEEP, Prefs.SLEEP_WAKE)));
+            sleeping.setValue(String.valueOf(Prefs.sleep(context)));
             sleeping.setSummaryProvider(ListPreference.SimpleSummaryProvider.getInstance());
             sleeping.setOnPreferenceChangeListener((p, value) -> {
                 prefs().edit().putInt(Prefs.SLEEP, Integer.parseInt((String) value)).apply();
                 return true;
             });
             display.addPreference(sleeping);
+            final ListPreference light = new ListPreference(context);
+            light.setKey("light_choice");
+            light.setPersistent(false);
+            light.setTitle(R.string.idle_light);
+            light.setDialogTitle(R.string.idle_light);
+            light.setEntries(R.array.idle_lights);
+            light.setEntryValues(new String[] {"0", "1", "2"});
+            light.setValue(String.valueOf(
+                    prefs().getInt(Prefs.IDLE_LIGHT, Prefs.LIGHT_SAVING)));
+            light.setSummaryProvider(ListPreference.SimpleSummaryProvider.getInstance());
+            light.setOnPreferenceChangeListener((p, value) -> {
+                prefs().edit().putInt(Prefs.IDLE_LIGHT, Integer.parseInt((String) value)).apply();
+                return true;
+            });
+            display.addPreference(light);
             toggle(display, Prefs.UPSIDE_DOWN, R.string.set_upside_down, 0, false);
 
             final PreferenceCategory notifications = category(screen, R.string.card_notifications);
@@ -170,7 +185,8 @@ public final class SettingsPages {
                     R.string.blocked_apps, Prefs.BLOCKED_APPS, Set.of(), this::update));
 
             final PreferenceCategory gestures = category(screen, R.string.gestures);
-            toggle(gestures, Prefs.DOUBLE_TAP, R.string.set_double_tap, 0, true);
+            toggle(gestures, Prefs.DOUBLE_TAP, R.string.set_double_tap,
+                    R.string.set_double_tap_more, true);
             toggle(gestures, Prefs.CAMERA_SWIPE, R.string.set_camera, 0, true);
             link(gestures, R.string.guide, null,
                     () -> open(SettingsActivity.GuideActivity.class));

@@ -37,6 +37,9 @@ class CardDeck extends FrameLayout {
     private boolean mHeld;
     private boolean mPending;
 
+    /** So long a route, a timer or music keeps the screen lit without a touch. */
+    private static final long BUSY_MS = 10 * 60_000;
+
     CardDeck(Context context, RearStage stage) {
         super(context);
         mStage = stage;
@@ -48,6 +51,14 @@ class CardDeck extends FrameLayout {
 
     boolean isOpen() {
         return mOpen;
+    }
+
+    /**
+     * The card has something to show that goes on: a call, or for a while a route, a timer, music.
+     */
+    boolean isBusy(long unused) {
+        return mOpen && mCurrent != null && mCurrent.isUrgent()
+                && (unused < BUSY_MS || Cards.CALL.equals(mCurrent.key));
     }
 
     void setRunning(boolean running) {
@@ -95,7 +106,8 @@ class CardDeck extends FrameLayout {
         if (mCurrent != null && mOpen) {
             mCurrent.refresh();
         }
-        if (!mOpen && Prefs.is(getContext(), Prefs.AUTO_CARDS, true)
+        // In standby only what lights the screen comes up: see RearStage.onArrived().
+        if (!mOpen && mRunning && Prefs.is(getContext(), Prefs.AUTO_CARDS, true)
                 && !Prefs.is(getContext(), Prefs.STEALTH, false)) {
             for (Cards.Card card : mShown) {
                 if (card.isUrgent() && !mDismissed.contains(card.key)) {
@@ -129,16 +141,24 @@ class CardDeck extends FrameLayout {
         }
     }
 
+    /** Somebody has seen enough of it, so that it does not come up by itself again. */
     void close(boolean animate) {
         if (!mOpen) {
             return;
         }
-        mOpen = false;
         for (Cards.Card card : mShown) {
             if (card.isUrgent()) {
                 mDismissed.add(card.key);
             }
         }
+        leave(animate);
+    }
+
+    void leave(boolean animate) {
+        if (!mOpen) {
+            return;
+        }
+        mOpen = false;
         final Runnable end = () -> {
             if (!mOpen) {
                 setVisibility(GONE);
@@ -183,6 +203,12 @@ class CardDeck extends FrameLayout {
     private Cards.Card neighbour(int by) {
         final int index = mShown.indexOf(mCurrent) + by;
         return index < 0 || index >= mShown.size() ? null : mShown.get(index);
+    }
+
+    /** A swipe to the next card must not move a slider on its way. */
+    @Override
+    public boolean shouldDelayChildPressedState() {
+        return true;
     }
 
     @Override
@@ -284,7 +310,7 @@ class CardDeck extends FrameLayout {
         final float top = Face.H / 2f - (count - 1) * 11;
         for (int i = 0; i < count; i++) {
             mDot.setColor(i == at ? 0xFFFFFFFF : 0x55FFFFFF);
-            canvas.drawCircle(Face.W - 12, top + i * 22, i == at ? 6 : 4, mDot);
+            canvas.drawCircle(Face.W - 20, top + i * 22, i == at ? 6 : 4, mDot);
         }
     }
 }

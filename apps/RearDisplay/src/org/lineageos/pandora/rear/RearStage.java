@@ -6,8 +6,11 @@ package org.lineageos.pandora.rear;
 
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Outline;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.service.notification.StatusBarNotification;
 import android.view.GestureDetector;
 import android.view.Gravity;
@@ -32,6 +35,9 @@ class RearStage extends FrameLayout implements RearListener.Listener {
     private static final long POPUP_MS = 8_000;
     private static final int TOP = 84;
     private static final int BOTTOM = 70;
+    /** The face as it is shown in the editor: smaller, and concentric with the screen's corner. */
+    private static final float EDIT_SCALE = 0.76f;
+    private static final int EDIT_GAP = 20;
     /** Background, accent and text colours for a quick change on the screen itself. */
     static final int[][] PALETTES = {
             {0xFF000000, 0xFFFF6A00, 0xFFFFFFFF}, {0xFF0E1C3F, 0xFF4571D9, 0xFFF2F6FF},
@@ -66,7 +72,8 @@ class RearStage extends FrameLayout implements RearListener.Listener {
         mFace.setOutlineProvider(new ViewOutlineProvider() {
             @Override
             public void getOutline(View view, Outline outline) {
-                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), 60);
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(),
+                        Ui.concentric(EDIT_GAP) / EDIT_SCALE);
             }
         });
 
@@ -80,18 +87,18 @@ class RearStage extends FrameLayout implements RearListener.Listener {
         mEditor.addView(Ui.chip(context, context.getString(R.string.edit_use), Ui.BLUE, 28,
                 () -> edit(false)), Ui.wrap(12, 0, 0, 0));
         mEditor.setVisibility(GONE);
-        final LayoutParams bar = new LayoutParams(Face.W - Face.COVER - 40, 84,
+        final LayoutParams bar = new LayoutParams(Face.W - Face.COVER - 52, 84,
                 Gravity.BOTTOM | Gravity.RIGHT);
-        bar.rightMargin = 20;
-        bar.bottomMargin = 6;
+        bar.rightMargin = 32;
+        bar.bottomMargin = 22;
         mPage.addView(mEditor, bar);
 
         mDeck = new CardDeck(context, this);
         mPage.addView(mDeck, new LayoutParams(Face.W, Face.H));
 
         mPopup = Ui.box(context, true, Gravity.CENTER_VERTICAL);
-        mPopup.setBackground(Ui.pressable(0xFF181A20, 56));
-        mPopup.setPadding(38, 30, 38, 30);
+        mPopup.setBackground(Ui.pressable(0xFF181A20, Ui.concentric(20)));
+        mPopup.setPadding(42, 36, 42, 36);
         mPopup.setVisibility(GONE);
         mPopup.setOnClickListener(v -> {
             hidePopup();
@@ -148,16 +155,49 @@ class RearStage extends FrameLayout implements RearListener.Listener {
         mFace.setDozing(dozing);
         mFace.setRunning(on && !mDeck.isOpen());
         mDeck.setRunning(on);
-        if (dozing) {
-            mDeck.close(false);
-            hidePopup();
-            edit(false);
+        if (!on) {
+            leave();
         }
+    }
+
+    /** The sleeping phone gets few thin lines from the face, not its whole picture. */
+    boolean hasStandby() {
+        return mFace.face() != null && mFace.face().hasStandby();
     }
 
     /** For the time in which the panel sleeps but is not off. */
     void setBlack(boolean black) {
         setForeground(black ? new android.graphics.drawable.ColorDrawable(0xFF000000) : null);
+    }
+
+    /** Only the face is there. */
+    boolean isAtRest() {
+        return !mDeck.isOpen() && !mEditing;
+    }
+
+    boolean isEditing() {
+        return mEditing;
+    }
+
+    boolean isBusy(long unused) {
+        return mDeck.isBusy(unused);
+    }
+
+    /** Nobody uses the screen any more: back to the face. */
+    void rest() {
+        mDeck.leave(true);
+        edit(false);
+    }
+
+    /** The same at once. */
+    void leave() {
+        mDeck.leave(false);
+        hidePopup();
+        edit(false);
+    }
+
+    void drawMinute() {
+        mFace.onStateChanged();
     }
 
     void reset() {
@@ -189,16 +229,17 @@ class RearStage extends FrameLayout implements RearListener.Listener {
         mEditing = editing;
         if (editing) {
             controller.tick();
-            controller.wake(60_000);
+            controller.touched();
         } else {
             Prefs.saveFaces(getContext(), mFaces);
             Prefs.setCurrent(getContext(), mFaces.get(mIndex));
         }
         mFace.setClipToOutline(editing);
         mFace.setPivotX(Face.W);
-        mFace.setPivotY(20);
-        mFace.animate().scaleX(editing ? 0.8f : 1).scaleY(editing ? 0.8f : 1)
-                .translationX(editing ? -12 : 0).setDuration(220).start();
+        mFace.setPivotY(0);
+        mFace.animate().scaleX(editing ? EDIT_SCALE : 1).scaleY(editing ? EDIT_SCALE : 1)
+                .translationX(editing ? -EDIT_GAP : 0).translationY(editing ? EDIT_GAP : 0)
+                .setDuration(220).start();
         mEditor.setVisibility(editing ? VISIBLE : GONE);
         showName();
     }
@@ -221,12 +262,12 @@ class RearStage extends FrameLayout implements RearListener.Listener {
     private void turn(int by) {
         mIndex = Math.floorMod(mIndex + by, mFaces.size());
         controller.tick();
-        mFace.animate().alpha(0).translationX(-12 - by * 160).setDuration(120)
+        mFace.animate().alpha(0).translationX(-EDIT_GAP - by * 160).setDuration(120)
                 .withEndAction(() -> {
                     mFace.setFace(mFaces.get(mIndex));
                     showName();
-                    mFace.setTranslationX(-12 + by * 160);
-                    mFace.animate().alpha(1).translationX(mEditing ? -12 : 0).setDuration(160)
+                    mFace.setTranslationX(-EDIT_GAP + by * 160);
+                    mFace.animate().alpha(1).translationX(mEditing ? -EDIT_GAP : 0).setDuration(160)
                             .start();
                 }).start();
     }
@@ -276,8 +317,9 @@ class RearStage extends FrameLayout implements RearListener.Listener {
         final Context context = getContext();
         if (RearListener.isCall(sbn)) {
             mDeck.refresh();
-            controller.wake(45_000);
-            openDeck(Cards.CALL);
+            if (controller.announce(45_000)) {
+                openDeck(Cards.CALL);
+            }
             return;
         }
         if (RearListener.isLive(sbn) || RearListener.isMedia(sbn)) {
@@ -318,7 +360,9 @@ class RearStage extends FrameLayout implements RearListener.Listener {
         mPopup.animate().alpha(1).translationY(0).setDuration(220).start();
         removeCallbacks(mHidePopup);
         postDelayed(mHidePopup, POPUP_MS);
-        controller.wake(POPUP_MS);
+        if (!controller.announce(POPUP_MS)) {
+            hidePopup();
+        }
     }
 
     private void hidePopup() {
@@ -330,6 +374,8 @@ class RearStage extends FrameLayout implements RearListener.Listener {
     private final class Page extends FrameLayout {
 
         private final GestureDetector mGestures;
+        private final Path mCorners = Ui.corners(Face.W, Face.H);
+        private final Paint mBlack = new Paint(Paint.ANTI_ALIAS_FLAG);
         private float mDownX;
         private float mDownY;
         private boolean mUsed;
@@ -364,13 +410,20 @@ class RearStage extends FrameLayout implements RearListener.Listener {
         }
 
         @Override
+        protected void dispatchDraw(Canvas canvas) {
+            super.dispatchDraw(canvas);
+            canvas.drawPath(mCorners, mBlack);
+        }
+
+        @Override
         public boolean dispatchTouchEvent(MotionEvent event) {
             final int action = event.getActionMasked();
+            // The end of the second tap must not light the screen that it has just switched.
+            if (action == MotionEvent.ACTION_DOWN || controller.isLit()) {
+                controller.touched();
+            }
             if (action == MotionEvent.ACTION_DOWN) {
                 mDeck.hold(true);
-                if (!mEditing) {
-                    controller.wake(12_000);
-                }
             }
             final boolean used = super.dispatchTouchEvent(event);
             if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {

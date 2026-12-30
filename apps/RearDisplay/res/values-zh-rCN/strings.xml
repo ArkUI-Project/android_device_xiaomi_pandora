@@ -94,7 +94,8 @@
     <string name="duplicate">复制</string>
     <string name="delete">删除</string>
     <string name="rear_on">开启背屏</string>
-    <string name="while_sleeping">正屏息屏时</string>
+    <string name="while_sleeping">无操作时的画面</string>
+    <string name="idle_light">无操作时的亮度</string>
     <string name="set_notifications">背屏通知</string>
     <string name="set_notifications_more">锁屏时有新通知，背屏会亮起提醒</string>
     <string name="set_details">显示通知详情</string>
@@ -102,7 +103,8 @@
     <string name="set_auto">动态通知</string>
     <string name="set_auto_more">来电、音乐、打车、外卖、计时会自动显示</string>
     <string name="set_stealth_more">不显示通知，也不常亮</string>
-    <string name="set_double_tap">双击亮屏和息屏</string>
+    <string name="set_double_tap">双击回到待机</string>
+    <string name="set_double_tap_more">待机时双击背屏总能点亮，与正屏亮灭无关</string>
     <string name="set_camera">右滑打开相机</string>
     <string name="set_upside_down">画面旋转 180°</string>
     <string name="step_goal">每日步数目标</string>
@@ -177,10 +179,15 @@
         <item>日程</item>
         <item>秒</item>
     </string-array>
+    <string-array name="idle_lights">
+        <item>省电（随环境光调节）</item>
+        <item>更暗</item>
+        <item>不降低</item>
+    </string-array>
     <string-array name="sleep_modes">
-        <item>关闭</item>
-        <item>有通知时亮起</item>
-        <item>常亮</item>
+        <item>熄灭，只在操作时点亮</item>
+        <item>熄灭，来电和通知也会点亮</item>
+        <item>常亮待机表盘</item>
     </string-array>
     <string-array name="card_names">
         <item>音乐</item>
@@ -199,7 +206,7 @@
         <item>从顶部边缘下拉：打开卡片。上下滑动切换，从底部边缘上滑收起。</item>
         <item>向右滑：打开相机。向左滑：打开应用。</item>
         <item>在应用里，从右侧边缘向内滑：返回；滑到位后停住：关闭应用。</item>
-        <item>双击：点亮或熄灭背屏。</item>
+        <item>双击：点亮背屏，再次双击回到待机。</item>
         <item>在正屏分享文字或图片，选择“贴背屏”：变成便利贴。</item>
     </string-array>
 </resources>

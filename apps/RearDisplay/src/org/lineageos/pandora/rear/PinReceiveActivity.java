@@ -41,6 +41,7 @@ public class PinReceiveActivity extends Activity {
                 .show();
         final RearStage stage = ((RearApplication) getApplication()).getController().stage();
         if (done && stage != null) {
+            stage.controller.touched();
             stage.openDeck(Cards.PINS);
         }
         finish();

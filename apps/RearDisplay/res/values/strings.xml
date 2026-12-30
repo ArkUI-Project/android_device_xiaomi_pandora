@@ -94,7 +94,8 @@
     <string name="duplicate">Duplicate</string>
     <string name="delete">Delete</string>
     <string name="rear_on">Use the rear display</string>
-    <string name="while_sleeping">While the phone sleeps</string>
+    <string name="while_sleeping">While not in use</string>
+    <string name="idle_light">Brightness while not in use</string>
     <string name="set_notifications">Notifications while locked</string>
     <string name="set_notifications_more">A new message lights the rear display</string>
     <string name="set_details">Show details</string>
@@ -102,7 +103,8 @@
     <string name="set_auto">Live cards</string>
     <string name="set_auto_more">Calls, music, rides, deliveries and timers come up by themselves</string>
     <string name="set_stealth_more">No notifications and no always-on display</string>
-    <string name="set_double_tap">Double tap to switch on and off</string>
+    <string name="set_double_tap">Double tap to return to standby</string>
+    <string name="set_double_tap_more">In standby a double tap always lights the screen, whatever the main display does</string>
     <string name="set_camera">Swipe right for the camera</string>
     <string name="set_upside_down">Turn the picture by 180°</string>
     <string name="step_goal">Daily steps</string>
@@ -177,10 +179,15 @@
         <item>Event</item>
         <item>Seconds</item>
     </string-array>
+    <string-array name="idle_lights">
+        <item>Saves power, follows the light around</item>
+        <item>Lowest</item>
+        <item>As in use</item>
+    </string-array>
     <string-array name="sleep_modes">
-        <item>Off</item>
-        <item>Light up for events</item>
-        <item>Always on</item>
+        <item>Dark, lit only in use</item>
+        <item>Dark, lit for calls and messages, too</item>
+        <item>Standby face, always on</item>
     </string-array>
     <string-array name="card_names">
         <item>Music</item>
@@ -199,7 +206,7 @@
         <item>Pull down from the top edge: cards. Swipe up or down to move between them, up from the bottom edge to leave.</item>
         <item>Swipe right: camera. Swipe left: apps.</item>
         <item>In an app, swipe inwards from the right edge: back. Hold at the end of the swipe: close it.</item>
-        <item>Tap twice: switch the rear display on or off.</item>
+        <item>Tap twice: light the rear display, or return to standby.</item>
         <item>Share text or a picture and choose “Pin to rear display”: it becomes a note.</item>
     </string-array>
 </resources>

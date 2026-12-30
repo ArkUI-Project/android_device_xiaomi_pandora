@@ -56,6 +56,11 @@ final class LivingFaces {
             final float[] sy = new float[SPINE];
         }
 
+        @Override
+        boolean isPicture() {
+            return true;
+        }
+
         Koi(Context context, FaceConfig cfg) {
             super(context, cfg);
             mWater.setFloatUniform("r", W, H);
@@ -275,6 +280,11 @@ final class LivingFaces {
         private float mHearts = -10;
         private int mTaps;
 
+        @Override
+        boolean isPicture() {
+            return true;
+        }
+
         Pet(Context context, FaceConfig cfg) {
             super(context, cfg);
         }
@@ -300,8 +310,8 @@ final class LivingFaces {
             final float dt = Math.max(0, Math.min(0.1f, t - mLast));
             mLast = t;
             final int hour = field(now, Calendar.HOUR_OF_DAY);
-            final boolean happy = t < mHappyUntil;
-            final boolean asleep = !happy && (hour >= 23 || hour < 7);
+            final boolean happy = !dozing && t < mHappyUntil;
+            final boolean asleep = dozing || !happy && (hour >= 23 || hour < 7);
             final boolean eating = !happy && !asleep && state.charging;
             if (t > mLookAt) {
                 mWantX = mRandom.nextFloat() * 2 - 1;

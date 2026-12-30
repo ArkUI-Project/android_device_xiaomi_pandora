@@ -27,12 +27,22 @@ android_app {
         obfuscate: false,
         proguard_flags_files: ["proguard.flags"],
     },
-    required: ["default-permissions-pandora-rear.xml"],
+    required: [
+        "default-permissions-pandora-rear.xml",
+        "sysconfig-pandora-rear.xml",
+    ],
 }
 
 prebuilt_etc {
     name: "default-permissions-pandora-rear.xml",
     src: "default-permissions-pandora-rear.xml",
     sub_dir: "default-permissions",
+    system_ext_specific: true,
+}
+
+prebuilt_etc {
+    name: "sysconfig-pandora-rear.xml",
+    src: "sysconfig-pandora-rear.xml",
+    sub_dir: "sysconfig",
     system_ext_specific: true,
 }

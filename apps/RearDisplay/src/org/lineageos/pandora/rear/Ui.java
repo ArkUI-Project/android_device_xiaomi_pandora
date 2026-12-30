@@ -5,6 +5,8 @@
 package org.lineageos.pandora.rear;
 
 import android.content.Context;
+import android.graphics.Matrix;
+import android.graphics.Path;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
@@ -16,6 +18,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 /** Small view helpers. Sizes are panel pixels on the rear screen. */
@@ -29,7 +32,66 @@ final class Ui {
     static final int BLUE = 0xFF3D8BFF;
     static final int ORANGE = 0xFFFF9F0A;
 
+    /**
+     * The corners of the screen follow the curve that iOS uses, whose curvature grows bit by bit.
+     * The glass is cut along an arc of 97 pixels, and this curve is the largest one inside of it.
+     */
+    static final int CORNER = 98;
+    /** Safe area: a rectangle with this distance to the right and to the top and bottom is whole. */
+    static final int SAFE_SIDE = 44;
+    static final int SAFE_END = 26;
+
+    /** The same three cubics as in the system's renderer, in radii from the corner. */
+    private static final float[] CURVE = {1.528665f, 0, 1.08849296f, 0, .86840694f, 0,
+            .63149379f, .07491139f, .37282383f, .16905956f, .16905956f, .37282383f,
+            .07491139f, .63149379f, 0, .86840694f, 0, 1.08849296f, 0, 1.528665f};
+
     private Ui() {
+    }
+
+    /** The radius for something that lies this far inside of the screen's corner. */
+    static float concentric(float margin) {
+        return CORNER - margin;
+    }
+
+    /** What the curve leaves over in the four corners of the screen. */
+    static Path corners(float w, float h) {
+        final float[] c = new float[CURVE.length];
+        for (int i = 0; i < c.length; i++) {
+            c[i] = CURVE[i] * CORNER;
+        }
+        final Path one = new Path();
+        one.moveTo(-1, -1);
+        one.lineTo(c[0], -1);
+        one.lineTo(c[0], c[1]);
+        for (int i = 2; i < c.length; i += 6) {
+            one.cubicTo(c[i], c[i + 1], c[i + 2], c[i + 3], c[i + 4], c[i + 5]);
+        }
+        one.lineTo(-1, c[c.length - 1]);
+        one.close();
+        final Path all = new Path();
+        final Matrix flip = new Matrix();
+        for (int i = 0; i < 4; i++) {
+            flip.setScale(i % 2 == 0 ? 1 : -1, i < 2 ? 1 : -1, w / 2, h / 2);
+            all.addPath(one, flip);
+        }
+        return all;
+    }
+
+    /** A list that goes on below the edge of the screen and fades out below the title. */
+    static ScrollView scroll(Context context) {
+        final ScrollView scroll = new ScrollView(context) {
+            @Override
+            protected float getBottomFadingEdgeStrength() {
+                return 0;
+            }
+        };
+        scroll.setVerticalScrollBarEnabled(false);
+        scroll.setPadding(0, 0, 0, SAFE_END);
+        scroll.setClipToPadding(false);
+        scroll.setVerticalFadingEdgeEnabled(true);
+        scroll.setFadingEdgeLength(30);
+        return scroll;
     }
 
     static TextView text(Context context, float size, int color, int weight, int lines) {

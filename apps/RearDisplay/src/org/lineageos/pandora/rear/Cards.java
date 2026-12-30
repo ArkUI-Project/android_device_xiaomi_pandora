@@ -111,7 +111,7 @@ final class Cards {
             this.stage = stage;
             this.key = key;
             body = Ui.box(context, true, Gravity.CENTER_VERTICAL);
-            body.setPadding(22, 26, 40, 26);
+            body.setPadding(22, Ui.SAFE_END, Ui.SAFE_SIDE, Ui.SAFE_END);
             addView(body, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
         }
 
@@ -170,6 +170,12 @@ final class Cards {
             final TextView view = Ui.text(getContext(), 32, Ui.GREY, 600, 1);
             view.setText(text);
             body.addView(view, Ui.wide(0, 18));
+        }
+
+        /** The list goes down to the edge of the screen and keeps its distance only at its end. */
+        void list(ScrollView scroll) {
+            body.setPadding(22, Ui.SAFE_END, Ui.SAFE_SIDE, 0);
+            body.addView(scroll, Ui.at(LayoutParams.MATCH_PARENT, 0, 1, 0, 0, 0, 0));
         }
 
         void message(int text) {
@@ -589,11 +595,10 @@ final class Cards {
             super(context, stage, NOTIFICATIONS);
             body.setGravity(Gravity.TOP);
             title(R.string.card_notifications);
-            mScroll = new ScrollView(context);
-            mScroll.setVerticalScrollBarEnabled(false);
+            mScroll = Ui.scroll(context);
             mList = Ui.box(context, true, Gravity.TOP);
             mScroll.addView(mList);
-            body.addView(mScroll, Ui.at(LayoutParams.MATCH_PARENT, 0, 1, 0, 0, 0, 0));
+            list(mScroll);
         }
 
         @Override
@@ -772,12 +777,14 @@ final class Cards {
 
     /** Notes and pictures that were sent here with Share. */
     static class Pinned extends Card {
+        private static final int PAPER_EDGE = 22;
+        private static final int PAPER_RADIUS = 68;
         private int mIndex;
         private float mDownX;
 
         Pinned(Context context, RearStage stage) {
             super(context, stage, PINS);
-            body.setPadding(16, 20, 34, 20);
+            body.setPadding(16, PAPER_EDGE, 38, PAPER_EDGE);
         }
 
         @Override
@@ -798,7 +805,7 @@ final class Cards {
             mIndex = Math.floorMod(mIndex, pins.size());
             final Pins.Pin pin = pins.get(mIndex);
             final FrameLayout paper = new FrameLayout(c);
-            rounded(paper, 40);
+            rounded(paper, PAPER_RADIUS);
             if (pin.image != null) {
                 final ImageView image = new ImageView(c);
                 image.setScaleType(ImageView.ScaleType.FIT_CENTER);
@@ -811,7 +818,7 @@ final class Cards {
                 final int size = pin.text.length() < 24 ? 60 : pin.text.length() < 80 ? 44 : 32;
                 final TextView text = Ui.text(c, size, 0xFF2A2417, 500, 14);
                 text.setText(pin.text);
-                text.setPadding(36, 34, 36, 90);
+                text.setPadding(40, 38, 40, 104);
                 paper.addView(text);
             }
             final LinearLayout tools = Ui.box(c, false, Gravity.CENTER_VERTICAL);
@@ -829,7 +836,8 @@ final class Cards {
                     }));
             final LayoutParams corner = new LayoutParams(LayoutParams.WRAP_CONTENT,
                     LayoutParams.WRAP_CONTENT, Gravity.BOTTOM | Gravity.RIGHT);
-            corner.setMargins(0, 0, 20, 18);
+            // The button of 72 pixels has the same centre as the corner of the paper.
+            corner.setMargins(0, 0, PAPER_RADIUS - 36, PAPER_RADIUS - 36);
             paper.addView(tools, corner);
             paper.setOnTouchListener((v, e) -> {
                 if (e.getActionMasked() == android.view.MotionEvent.ACTION_DOWN) {
@@ -867,8 +875,7 @@ final class Cards {
                 public void onProgressChanged(SeekBar bar, int progress, boolean user) {
                     if (user) {
                         final float value = Math.max(0.004f, progress / 1000f);
-                        getContext().getSystemService(DisplayManager.class).setBrightness(
-                                stage.controller.displayId(), value * value);
+                        stage.controller.setBrightness(value * value);
                     }
                 }
 
@@ -957,8 +964,7 @@ final class Cards {
                             : AudioManager.RINGER_MODE_VIBRATE));
             add(R.drawable.ic_stealth, R.string.quick_stealth, Prefs.is(c, Prefs.STEALTH, false),
                     () -> toggle(Prefs.STEALTH, false));
-            final boolean always =
-                    Prefs.get(c).getInt(Prefs.SLEEP, Prefs.SLEEP_WAKE) == Prefs.SLEEP_ALWAYS;
+            final boolean always = Prefs.sleep(c) == Prefs.SLEEP_ALWAYS;
             add(R.drawable.ic_always, R.string.quick_always, always, () ->
                     Prefs.get(c).edit().putInt(Prefs.SLEEP, always ? Prefs.SLEEP_WAKE
                             : Prefs.SLEEP_ALWAYS).apply());
@@ -1076,7 +1082,7 @@ final class Cards {
 
         Widgets(Context context, RearStage stage) {
             super(context, stage, WIDGETS);
-            body.setPadding(12, 16, 32, 16);
+            body.setPadding(12, 22, 38, 22);
         }
 
         static List<Integer> ids(Context context) {
@@ -1138,7 +1144,8 @@ final class Cards {
             final AppWidgetHostView view = mHost.createView(c, id, info);
             final float density = getResources().getDisplayMetrics().density;
             view.updateAppWidgetSize(new Bundle(), List.of(
-                    new android.util.SizeF(560 / density, 520 / density)));
+                    new android.util.SizeF(558 / density, 528 / density)));
+            rounded(view, 68);
             body.addView(view, Ui.at(LayoutParams.MATCH_PARENT, 0, 1, 0, 0, 0, 0));
         }
 
@@ -1165,6 +1172,7 @@ final class Cards {
 
     /** Apps that the user allowed on the rear screen. */
     static class Apps extends Card {
+        private static final String CAMERA = "org.lineageos.aperture";
         private String mShown;
         private final ScrollView mScroll;
         private final GridLayout mGrid;
@@ -1173,12 +1181,11 @@ final class Cards {
             super(context, stage, APPS);
             body.setGravity(Gravity.TOP);
             title(R.string.card_apps);
-            mScroll = new ScrollView(context);
-            mScroll.setVerticalScrollBarEnabled(false);
+            mScroll = Ui.scroll(context);
             mGrid = new GridLayout(context);
             mGrid.setColumnCount(4);
             mScroll.addView(mGrid);
-            body.addView(mScroll, Ui.at(LayoutParams.MATCH_PARENT, 0, 1, 0, 0, 0, 0));
+            list(mScroll);
         }
 
         @Override
@@ -1215,9 +1222,12 @@ final class Cards {
                 cell.addView(icon, Ui.at(100, 100, 0, 0, 0, 0, 10));
                 label.setGravity(Gravity.CENTER);
                 cell.addView(label, Ui.wide(0, 0));
-                cell.setAlpha(stage.controller.isLocked() ? 0.4f : 1);
+                cell.setAlpha(stage.controller.isLocked() && !CAMERA.equals(name) ? 0.4f : 1);
                 cell.setOnClickListener(v -> {
-                    if (stage.controller.isLocked()) {
+                    if (CAMERA.equals(name)) {
+                        // Its finder would be a narrow strip here. Ours is made for this screen.
+                        stage.openCamera();
+                    } else if (stage.controller.isLocked()) {
                         android.widget.Toast.makeText(c, R.string.unlock_first,
                                 android.widget.Toast.LENGTH_SHORT).show();
                     } else {
@@ -1284,7 +1294,6 @@ final class Cards {
             body.setVisibility(INVISIBLE);
             addView(game, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
             game.resume();
-            stage.controller.wake(10 * 60_000);
         }
 
         @Override

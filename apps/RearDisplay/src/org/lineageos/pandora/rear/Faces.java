@@ -46,6 +46,16 @@ final class Faces {
             canvas.drawColor(cfg.background);
             clock(canvas, now, cfg.color, mix(cfg.color, cfg.background, 0.3f));
         }
+
+        @Override
+        boolean hasStandby() {
+            return true;
+        }
+
+        @Override
+        void drawDozing(Canvas canvas, Date now, float t) {
+            drawClockOnly(canvas, now);
+        }
     }
 
     /** Four digits that fill the screen; the minutes grow as the hour passes. */
@@ -76,9 +86,10 @@ final class Faces {
             final float minute = field(now, Calendar.MINUTE) + field(now, Calendar.SECOND) / 60f;
             final float settle = 1 - (float) Math.exp(-3 * t);
             final float share = 0.5f + (minute / 60f - 0.5f) * 0.44f * settle;
-            final float top = 28;
-            final float bottom = H - 28;
-            final float width = (W - COVER - 2 * 24 - 20) / 2f;
+            // A digit with a square corner has to stay clear of the round corners as well.
+            final float top = 36;
+            final float bottom = H - 36;
+            final float width = (W - COVER - 24 - 44 - 20) / 2f;
             for (int i = 0; i < 4; i++) {
                 final float x = COVER + 24 + (i % 2) * (width + 20);
                 final float wobble = 9 * (float) Math.sin(t * 1.1 + i % 2 * 1.9);
@@ -94,6 +105,8 @@ final class Faces {
 
         private void glyph(Canvas canvas, char c, float x, float y, float w, float h) {
             text.getTextPath(String.valueOf(c), 0, 1, 0, 0, mGlyph);
+            // The parts of a variable font's glyph overlap, which shows in the outline.
+            mGlyph.op(mGlyph, Path.Op.UNION);
             mGlyph.computeBounds(mBounds, true);
             // A "1" stays slim instead of becoming a block.
             final float use = c == '1' ? w * 0.52f : w;
@@ -104,7 +117,12 @@ final class Faces {
         }
 
         @Override
-        void drawDozing(Canvas canvas, Date now) {
+        boolean hasStandby() {
+            return true;
+        }
+
+        @Override
+        void drawDozing(Canvas canvas, Date now, float t) {
             canvas.drawColor(Color.BLACK);
             paint.setStyle(Paint.Style.STROKE);
             paint.setStrokeWidth(3);
@@ -135,6 +153,11 @@ final class Faces {
             mShader.setColorUniform("a", cfg.background);
             mShader.setColorUniform("b", cfg.accent);
             mShader.setColorUniform("k", mix(cfg.accent, Color.WHITE, 0.55f));
+        }
+
+        @Override
+        boolean isPicture() {
+            return true;
         }
 
         @Override
@@ -261,7 +284,12 @@ final class Faces {
         }
 
         @Override
-        void drawDozing(Canvas canvas, Date now) {
+        boolean hasStandby() {
+            return true;
+        }
+
+        @Override
+        void drawDozing(Canvas canvas, Date now, float t) {
             canvas.drawColor(Color.BLACK);
             final int minute = (int) (now.getTime() / 60_000);
             canvas.save();
@@ -306,7 +334,7 @@ final class Faces {
                     ring.centerY() + 54, text);
             text.setTextAlign(Paint.Align.LEFT);
             final float x = COVER + 312;
-            final float width = W - x - 24;
+            final float width = W - x - 34;
             final String time = state.time(now);
             text.setColor(cfg.color);
             text.setTextSize(130);
@@ -358,6 +386,11 @@ final class Faces {
                 mEffect = new RuntimeShader(cfg.effect == 1 ? SAND : RIPPLES);
                 mEffect.setFloatUniform("r", W, H);
             }
+        }
+
+        @Override
+        boolean isPicture() {
+            return true;
         }
 
         static File file(Context context, String name) {
@@ -431,7 +464,7 @@ final class Faces {
                 canvas.drawColor(Color.TRANSPARENT, android.graphics.PorterDuff.Mode.CLEAR);
             } else if (mAnimated != null) {
                 mAnimated.draw(canvas);
-            } else if (mBitmap != null && mEffect != null) {
+            } else if (mBitmap != null && mEffect != null && !dozing) {
                 mEffect.setFloatUniform("t", t);
                 paint.setShader(mEffect);
                 canvas.drawRect(0, 0, W, H, paint);
@@ -547,15 +580,15 @@ final class Faces {
             text.setTextAlign(Paint.Align.LEFT);
             text.setColor(cfg.accent);
             text.setTextSize(40);
-            canvas.drawText(RearState.date(now, "MMMM"), COVER + 24, 62, text);
+            canvas.drawText(RearState.date(now, "MMMM"), COVER + 26, 70, text);
             text.setTextAlign(Paint.Align.RIGHT);
             text.setColor(cfg.color);
-            canvas.drawText(state.time(now), W - 28, 62, text);
+            canvas.drawText(state.time(now), W - 58, 70, text);
             if (cfg.shows(FaceConfig.SHOW_LUNAR)) {
                 text.setTextAlign(Paint.Align.CENTER);
                 text.setTextSize(30);
                 text.setColor(alpha(cfg.color, 0.65f));
-                canvas.drawText(RearState.lunar(now), COVER + (W - COVER) / 2f, 60, text);
+                canvas.drawText(RearState.lunar(now), COVER + (W - COVER) / 2f - 14, 68, text);
             }
             final Calendar c = Calendar.getInstance();
             c.setTime(now);
@@ -564,8 +597,9 @@ final class Faces {
             final int offset = (c.get(Calendar.DAY_OF_WEEK) - first + 7) % 7;
             final int days = c.getActualMaximum(Calendar.DAY_OF_MONTH);
             final int rows = (offset + days + 6) / 7;
-            final float cell = (W - COVER - 32) / 7f;
-            final float rowHeight = (H - 128f) / rows;
+            final float left = COVER + 18;
+            final float cell = (W - 40 - left) / 7f;
+            final float rowHeight = (H - 122f - 26) / rows;
             text.setTextAlign(Paint.Align.CENTER);
             for (int i = 0; i < 7; i++) {
                 final Calendar name = Calendar.getInstance();
@@ -573,12 +607,12 @@ final class Faces {
                 text.setTextSize(22);
                 text.setColor(alpha(cfg.color, 0.5f));
                 canvas.drawText(RearState.date(name.getTime(), "ccccc"),
-                        COVER + 16 + cell * (i + 0.5f), 102, text);
+                        left + cell * (i + 0.5f), 109, text);
             }
             for (int day = 1; day <= days; day++) {
                 final int slot = offset + day - 1;
-                final float x = COVER + 16 + cell * (slot % 7 + 0.5f);
-                final float y = 116 + rowHeight * (slot / 7 + 0.5f);
+                final float x = left + cell * (slot % 7 + 0.5f);
+                final float y = 122 + rowHeight * (slot / 7 + 0.5f);
                 if (day == today) {
                     paint.setColor(cfg.accent);
                     canvas.drawCircle(x, y, Math.min(cell, rowHeight) * 0.5f, paint);

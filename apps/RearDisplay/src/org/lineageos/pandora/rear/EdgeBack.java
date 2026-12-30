@@ -42,7 +42,12 @@ class EdgeBack extends View {
     public boolean onTouchEvent(MotionEvent event) {
         final float moved = mDownX - event.getRawX();
         switch (event.getActionMasked()) {
+            case MotionEvent.ACTION_OUTSIDE:
+                // Not for us, but it tells that the app is in use.
+                mController.touched();
+                break;
             case MotionEvent.ACTION_DOWN:
+                mController.touched();
                 mDownX = event.getRawX();
                 mDone = false;
                 break;

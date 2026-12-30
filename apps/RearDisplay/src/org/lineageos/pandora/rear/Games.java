@@ -76,7 +76,7 @@ final class Games {
             if (e.getActionMasked() == MotionEvent.ACTION_DOWN) {
                 downX = e.getX();
                 downY = e.getY();
-                if (downX > w - 100 && downY < 90) {
+                if (downX > w - 124 && downY < 104) {
                     mLeave.run();
                     return true;
                 }
@@ -105,10 +105,14 @@ final class Games {
             paint.setTextAlign(Paint.Align.LEFT);
             paint.setColor(0xCCFFFFFF);
             paint.setTextSize(36);
-            canvas.drawText(String.valueOf(score), 20, 46, paint);
+            canvas.drawText(String.valueOf(score), 26, 63, paint);
+            // Far enough from the round corner of the screen to be whole.
+            paint.setColor(0x33FFFFFF);
+            canvas.drawCircle(w - 66, 50, 27, paint);
+            paint.setColor(0xFFFFFFFF);
             paint.setStrokeWidth(5);
-            canvas.drawLine(w - 56, 24, w - 32, 48, paint);
-            canvas.drawLine(w - 32, 24, w - 56, 48, paint);
+            canvas.drawLine(w - 76, 40, w - 56, 60, paint);
+            canvas.drawLine(w - 56, 40, w - 76, 60, paint);
             if (over) {
                 canvas.drawColor(0xA0000000);
                 paint.setTextAlign(Paint.Align.CENTER);
@@ -127,9 +131,11 @@ final class Games {
     }
 
     static class Snake extends Game {
-        private static final int CELL = 40;
-        private final int mColumns = (int) (w / CELL);
-        private final int mRows = (int) (h - 60) / CELL;
+        private static final int CELL = 36;
+        private static final int LEFT = 22;
+        private static final int TOP = 88;
+        private final int mColumns = (int) (w - LEFT - Ui.SAFE_SIDE) / CELL;
+        private final int mRows = (int) (h - TOP - Ui.SAFE_END) / CELL;
         private final ArrayDeque<int[]> mBody = new ArrayDeque<>();
         private int mDx;
         private int mDy;
@@ -197,7 +203,7 @@ final class Games {
         @Override
         void paint(Canvas canvas) {
             canvas.save();
-            canvas.translate((w - mColumns * CELL) / 2, 58);
+            canvas.translate(LEFT, TOP);
             paint.setColor(0xFF171C24);
             canvas.drawRoundRect(0, 0, mColumns * CELL, mRows * CELL, 16, 16, paint);
             int i = 0;
@@ -326,6 +332,9 @@ final class Games {
         private static final int ROWS = 5;
         private static final int[] COLORS =
                 {0xFFFF6B5E, 0xFFFF9F43, 0xFFFFD54A, 0xFF4ADE80, 0xFF4F9DFF};
+        private static final int WALL = 96;
+        /** The field ends before the round corners, or the paddle would get below them. */
+        private final float mField = w - 36;
         private final boolean[] mGone = new boolean[COLUMNS * ROWS];
         private float mPaddle;
         private float mX;
@@ -347,8 +356,8 @@ final class Games {
 
         private void wall() {
             java.util.Arrays.fill(mGone, false);
-            mPaddle = w / 2;
-            mX = w / 2;
+            mPaddle = mField / 2;
+            mX = mField / 2;
             mY = h - 110;
             final float speed = 390 + mLevel * 50;
             mVx = speed * 0.45f * (random.nextBoolean() ? 1 : -1);
@@ -359,10 +368,10 @@ final class Games {
         void step(float dt) {
             mX += mVx * dt;
             mY += mVy * dt;
-            if (mX < 12 && mVx < 0 || mX > w - 12 && mVx > 0) {
+            if (mX < 12 && mVx < 0 || mX > mField - 12 && mVx > 0) {
                 mVx = -mVx;
             }
-            if (mY < 66 && mVy < 0) {
+            if (mY < WALL && mVy < 0) {
                 mVy = -mVy;
             }
             if (mVy > 0 && mY > h - 62 && mY < h - 34 && Math.abs(mX - mPaddle) < 82) {
@@ -375,9 +384,9 @@ final class Games {
                 end();
                 return;
             }
-            final float bw = (w - 24) / COLUMNS;
+            final float bw = (mField - 24) / COLUMNS;
             final int column = (int) ((mX - 12) / bw);
-            final int row = (int) Math.floor((mY - 78) / 34);
+            final int row = (int) Math.floor((mY - WALL) / 34);
             if (row >= 0 && row < ROWS && column >= 0 && column < COLUMNS
                     && !mGone[row * COLUMNS + column]) {
                 mGone[row * COLUMNS + column] = true;
@@ -396,12 +405,14 @@ final class Games {
 
         @Override
         void paint(Canvas canvas) {
-            final float bw = (w - 24) / COLUMNS;
+            paint.setColor(0xFF171C24);
+            canvas.drawRoundRect(4, WALL - 10, mField, h + 60, 40, 40, paint);
+            final float bw = (mField - 24) / COLUMNS;
             for (int i = 0; i < mGone.length; i++) {
                 if (!mGone[i]) {
                     paint.setColor(COLORS[i / COLUMNS]);
                     final float x = 12 + i % COLUMNS * bw;
-                    final float y = 78 + i / COLUMNS * 34;
+                    final float y = WALL + i / COLUMNS * 34;
                     canvas.drawRoundRect(x + 3, y + 3, x + bw - 3, y + 31, 8, 8, paint);
                 }
             }
@@ -412,7 +423,7 @@ final class Games {
 
         @Override
         void touch(MotionEvent e) {
-            mPaddle = Math.max(74, Math.min(w - 74, e.getX()));
+            mPaddle = Math.max(74, Math.min(mField - 74, e.getX()));
         }
     }
 }

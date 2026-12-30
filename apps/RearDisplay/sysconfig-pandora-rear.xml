@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<config>
+    <!-- The clock on the rear display goes on while the phone is in deep sleep -->
+    <allow-in-power-save package="org.lineageos.pandora.rear" />
+</config>

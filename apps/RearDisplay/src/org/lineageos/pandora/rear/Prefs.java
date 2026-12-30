@@ -22,6 +22,11 @@ final class Prefs {
     static final int SLEEP_OFF = 0;
     static final int SLEEP_WAKE = 1;
     static final int SLEEP_ALWAYS = 2;
+    /** How bright the screen is while nobody uses it: see the LIGHT values. */
+    static final String IDLE_LIGHT = "idle_light";
+    static final int LIGHT_SAVING = 0;
+    static final int LIGHT_LOWEST = 1;
+    static final int LIGHT_FULL = 2;
     static final String NOTIFICATIONS = "notifications";
     static final String NOTIFICATION_DETAILS = "notification_details";
     static final String AUTO_CARDS = "auto_cards";
@@ -50,6 +55,11 @@ final class Prefs {
     static SharedPreferences get(Context context) {
         return context.createDeviceProtectedStorageContext()
                 .getSharedPreferences(FILE, Context.MODE_PRIVATE);
+    }
+
+    /** Lit all the time unless the user wants something else. */
+    static int sleep(Context context) {
+        return get(context).getInt(SLEEP, SLEEP_ALWAYS);
     }
 
     static boolean is(Context context, String key, boolean fallback) {

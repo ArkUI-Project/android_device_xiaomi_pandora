@@ -28,7 +28,8 @@ abstract class Face {
     static final int W = 904;
     static final int H = 572;
     static final int COVER = 296;
-    static final int EDGE = 40;
+    /** Text keeps this distance, so that it is clear of the round corners also when it shifts. */
+    static final int EDGE = 48;
 
     final Context context;
     final FaceConfig cfg;
@@ -71,8 +72,42 @@ abstract class Face {
     /** @param t seconds since the face came up */
     abstract void draw(Canvas canvas, Date now, float t);
 
-    /** Dim version for the sleeping phone: few lit pixels, one frame per minute. */
-    void drawDozing(Canvas canvas, Date now) {
+    /** Whether the sleeping phone gets a picture of its own, a part of the face on black. */
+    boolean hasStandby() {
+        return false;
+    }
+
+    /**
+     * For the sleeping phone, one frame per minute. Every face can be seen then: without a version
+     * of its own it stays as it is, and only the light goes down.
+     */
+    void drawDozing(Canvas canvas, Date now, float t) {
+        // A small shift every minute, so that no pixel shows the same thing all night.
+        final int minute = (int) (now.getTime() / 60_000);
+        mShiftX = minute * 7 % 23 - 11;
+        mShiftY = minute * 5 % 17 - 8;
+        canvas.save();
+        if (isPicture()) {
+            canvas.scale(ZOOM, ZOOM, W / 2f, H / 2f);
+        } else {
+            canvas.drawColor(cfg.background);
+        }
+        canvas.translate(mShiftX, mShiftY);
+        draw(canvas, now, t);
+        canvas.restore();
+    }
+
+    /** Whether the background is a picture, which has to grow a little to fill the screen. */
+    boolean isPicture() {
+        return false;
+    }
+
+    private static final float ZOOM = 1.04f;
+    private int mShiftX;
+    private int mShiftY;
+
+    /** Nothing but the clock and its lines. */
+    void drawClockOnly(Canvas canvas, Date now) {
         canvas.drawColor(Color.BLACK);
         // A small shift every minute, so that no pixel shows the same thing all night.
         final int minute = (int) (now.getTime() / 60_000);
@@ -81,6 +116,9 @@ abstract class Face {
         clock(canvas, now, 0xFFB8BCC4, 0xFF7C828C);
         canvas.restore();
     }
+
+    /** Set while {@link #drawDozing} draws. */
+    boolean dozing;
 
     boolean onTap(float x, float y) {
         return false;
@@ -95,6 +133,13 @@ abstract class Face {
         final boolean clock = cfg.shows(FaceConfig.SHOW_CLOCK);
         if (!clock && lines.isEmpty()) {
             return;
+        }
+        canvas.save();
+        if (dozing && isPicture()) {
+            // Only the picture grows. The text would get below the round corners.
+            canvas.translate(-mShiftX, -mShiftY);
+            canvas.scale(1 / ZOOM, 1 / ZOOM, W / 2f, H / 2f);
+            canvas.translate(mShiftX, mShiftY);
         }
         final float area = W - COVER - 2 * EDGE;
         String time = state.time(now);
@@ -135,6 +180,7 @@ abstract class Face {
             y += gap;
             canvas.drawText(line, x, y, text);
         }
+        canvas.restore();
         text.setTextAlign(Paint.Align.LEFT);
     }
 

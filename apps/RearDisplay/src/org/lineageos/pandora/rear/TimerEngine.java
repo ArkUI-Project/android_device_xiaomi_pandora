@@ -141,10 +141,11 @@ final class TimerEngine implements AlarmManager.OnAlarmListener {
         mContext.getSystemService(Vibrator.class).vibrate(
                 VibrationEffect.createWaveform(new long[] {0, 400, 500}, 0));
         mHandler.postDelayed(mStop, RING_MS);
+        changed();
         if (card != null) {
             card.stage.controller.wake(RING_MS);
+            card.stage.openDeck(Cards.TIMER);
         }
-        changed();
     }
 
     private void changed() {
