@@ -1,4 +1,8 @@
 #!/bin/bash
+#
+# SPDX-FileCopyrightText: 2026 ArkUI-Project
+# SPDX-License-Identifier: Apache-2.0
+#
 # ArkUI 1.0 for Xiaomi 17 Pro (pandora). Clears all data on the phone.
 cd "$(dirname "$0")" || exit 1
 stop(){ echo; echo "已停止：$*"; echo "手机没有响应时，长按电源键可以重新开机。"; exit 1; }

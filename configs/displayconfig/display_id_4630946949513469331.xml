@@ -1,5 +1,6 @@
 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 
+<!-- Measured values of this device, as in its stock firmware (OS4.0.8.0.XBLCNXM). -->
 <displayConfiguration>
     <densityMapping>
         <density>

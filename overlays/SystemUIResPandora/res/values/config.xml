@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 ArkUI-Project
+     SPDX-License-Identifier: Apache-2.0
+-->
 <resources>
     <bool name="config_vibrateOnIconAnimation">true</bool>
     <!-- The composer says that it has hardware for the corners, but it is switched off

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Measured values of this device, as in its stock firmware (OS4.0.8.0.XBLCNXM). -->
 <device name="Android">
     <item name="none">0</item>
     <item name="screen.on.display0">46.2</item>

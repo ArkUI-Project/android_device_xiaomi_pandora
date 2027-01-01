@@ -1,3 +1,7 @@
+#
+# SPDX-FileCopyrightText: 2026 ArkUI-Project
+# SPDX-License-Identifier: Apache-2.0
+#
 # Turns vendor parameters such as "vsid=...;call_state=..." into the form of the AIDL audio HAL.
 # Same names as in device/google/cuttlefish.
 type audio_vendor_parameter_parser, coredomain, domain;
